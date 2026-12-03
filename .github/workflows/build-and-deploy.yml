@@ -51,7 +51,7 @@ jobs:
           upload-artifact: 'true'
 
       - name: Build and push image and SBOM to OCI registry
-        uses: nais/docker-build-push@6394144a53cad0332745f24a8302f5efaf81719a # ratchet:nais/docker-build-push@v1.0.0
+        uses: nais/docker-build-push@3e42fae6ac1ea2bd479af6e343f711cc0a47f6ef # ratchet:nais/docker-build-push@v1.0.1
         id: docker-build-push
         with:
           team: dab
@@ -60,7 +60,7 @@ jobs:
           byosbom: '${{ inputs.app }}-${{ inputs.env }}-bom.json'
 
       - name: Deploy ${{ inputs.app }} to ${{ inputs.env }}
-        uses: nais/deploy/actions/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782 # ratchet:nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@427e29c94d911626a023a76f402f6dcae1f840b7 # ratchet:nais/deploy/actions/deploy@v3
         env:
           CLUSTER: ${{ inputs.env }}-gcp
           RESOURCE: .nais/${{ inputs.app }}/${{ inputs.env }}-gcp.yaml
