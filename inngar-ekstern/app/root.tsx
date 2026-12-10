@@ -81,6 +81,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     ? parseDecoratorLinks(decorator.DECORATOR_HEAD_ASSETS)
     : []
 
+  useFokusHovedinnholdVedNavigasjon()
+
   useEffect(() => {
     loadUmami(getEnv())
       .then(() => {
