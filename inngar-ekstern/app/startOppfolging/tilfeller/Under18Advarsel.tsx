@@ -9,7 +9,7 @@ import {
 import { useFetcher } from "react-router"
 import { urls } from "~/startOppfolging/urls"
 import { EnvType, loadUmami, loggBesokUnder18, loggKnappKlikket } from "common"
-import { getEnv } from "~/util/envUtil.ts"
+import { getEnv } from "~/util/envUtil"
 import { useEffect } from "react"
 
 const env = getEnv()
@@ -61,7 +61,6 @@ export const Under18Advarsel = () => {
             <bliKontaktetFetcher.Form method="post">
               <input type="hidden" name="intent" value="bliKontaktet" />
               <Button
-                iconPosition={"right"}
                 loading={bliKontaktetFetcher.state !== "idle"}
                 disabled={bliKontaktetFetcher.state !== "idle"}
                 onClick={() =>
