@@ -8,16 +8,11 @@ import {
 } from "@navikt/ds-react"
 import { useFetcher } from "react-router"
 import { urls } from "~/startOppfolging/urls"
-import { EnvType, loadUmami, loggBesokUnder18, loggKnappKlikket } from "common"
+import { loadUmami, loggBesokUnder18, loggKnappKlikket } from "common"
 import { getEnv } from "~/util/envUtil"
 import { useEffect } from "react"
 
 const env = getEnv()
-const samtykkeSkjemaUrl = {
-  [EnvType.prod]: "https://www.nav.no/samtykke-foresatte",
-  [EnvType.dev]: "https://www.nav.no/samtykke-foresatte",
-  [EnvType.local]: "https://www.nav.no/samtykke-foresatte",
-}
 
 export const Under18Advarsel = () => {
   const bliKontaktetFetcher = useFetcher()
@@ -50,9 +45,12 @@ export const Under18Advarsel = () => {
             til dette.
           </BodyShort>
           <BodyShort spacing>
-            Du kan få tak i{" "}
-            <Link href={samtykkeSkjemaUrl[env]}>samtykkeskjema her</Link> som
-            dine foresatte må fylle ut og sende inn til Nav.
+            På siden{" "}
+            <Link href={urls.samtykkeSkjemaUrl[env]}>
+              Samtykke fra foresatte
+            </Link>{" "}
+            finner du skjemaet som dine foresatte må fylle ut og sende inn til
+            Nav.
           </BodyShort>
           <BodyShort spacing>
             Ønsker du at en veileder hos oss skal kontakte deg?

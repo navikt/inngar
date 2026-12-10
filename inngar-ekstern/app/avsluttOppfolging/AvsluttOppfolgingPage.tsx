@@ -74,7 +74,7 @@ export function AvsluttOppfolgingPage() {
       <div className="max-w-paragraph-width flex-1 flex flex-col gap-8 min-w-0">
         {!vellykket && (
           <Link href={urls.aktivitetsplan[lenkeMiljo]} className="self-start">
-            Tilbake
+            Tilbake til aktivitetsplanen
           </Link>
         )}
         <Heading level="1" size="xlarge">

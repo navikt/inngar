@@ -121,7 +121,7 @@ describe("avslutt egen oppfølging", () => {
       expect(screen.queryByRole("combobox")).not.toBeInTheDocument()
       expect(screen.queryByText("Hei!")).not.toBeInTheDocument()
       expect(
-        screen.queryByRole("link", { name: "Tilbake" }),
+        screen.queryByRole("link", { name: "Tilbake til aktivitetsplanen" }),
       ).not.toBeInTheDocument()
       expect(container.querySelector("main > svg")).toBe(piktogram)
     },
@@ -183,10 +183,9 @@ describe("avslutt egen oppfølging", () => {
 
   it("lenker tilbake til aktivitetsplanen, ikke Inngars forside", () => {
     renderSkjema()
-    expect(screen.getByRole("link", { name: "Tilbake" })).toHaveAttribute(
-      "href",
-      "https://aktivitetsplan.ekstern.dev.nav.no/",
-    )
+    expect(
+      screen.getByRole("link", { name: "Tilbake til aktivitetsplanen" }),
+    ).toHaveAttribute("href", "https://aktivitetsplan.ekstern.dev.nav.no/")
   })
 
   it("har hovedinnhold som mål for dekoratørens hopp-lenke", () => {
@@ -198,7 +197,9 @@ describe("avslutt egen oppfølging", () => {
     const { user, motta } = renderSkjema()
 
     await user.tab()
-    expect(screen.getByRole("link", { name: "Tilbake" })).toHaveFocus()
+    expect(
+      screen.getByRole("link", { name: "Tilbake til aktivitetsplanen" }),
+    ).toHaveFocus()
 
     await user.tab()
     const accordion = screen.getByRole("button", {
