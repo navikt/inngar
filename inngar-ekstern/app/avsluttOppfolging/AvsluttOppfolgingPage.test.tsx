@@ -156,7 +156,7 @@ describe("avslutt egen oppfølging", () => {
       await venter
       return { status: "vellykket" }
     })
-    await user.selectOptions(screen.getByRole("combobox"), "I Jobb")
+    await user.selectOptions(screen.getByRole("combobox"), "I jobb")
     await user.click(screen.getByRole("checkbox"))
     const knapp = screen.getByRole("button", { name: overskrift })
     await user.dblClick(knapp)
