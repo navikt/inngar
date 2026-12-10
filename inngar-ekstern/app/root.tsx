@@ -51,6 +51,15 @@ export const loader = async () => {
   return { decorator, ...other }
 }
 
+export const meta: Route.MetaFunction = ({ error }) => {
+  if (!error) return []
+  const tittel =
+    isRouteErrorResponse(error) && error.status === 404
+      ? "Fant ikke siden"
+      : "Noe gikk galt"
+  return [{ title: `${tittel} – Nav` }]
+}
+
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
