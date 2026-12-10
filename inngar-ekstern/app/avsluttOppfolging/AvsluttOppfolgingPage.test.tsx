@@ -188,6 +188,16 @@ describe("avslutt egen oppfølging", () => {
     ).toHaveAttribute("href", "https://aktivitetsplan.ekstern.dev.nav.no/")
   })
 
+  it("har beskrivende overskrifter", () => {
+    renderSkjema()
+    expect(
+      screen.getAllByRole("heading").map((h) => [h.tagName, h.textContent]),
+    ).toEqual([
+      ["H1", overskrift],
+      ["H2", "Før du avslutter oppfølgingen din"],
+    ])
+  })
+
   it("har hovedinnhold som mål for dekoratørens hopp-lenke", () => {
     renderSkjema()
     expect(screen.getByRole("main")).toHaveAttribute("id", "maincontent")
