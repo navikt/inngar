@@ -189,6 +189,11 @@ describe("avslutt egen oppfølging", () => {
     )
   })
 
+  it("har hovedinnhold som mål for dekoratørens hopp-lenke", () => {
+    renderSkjema()
+    expect(screen.getByRole("main")).toHaveAttribute("id", "maincontent")
+  })
+
   it("kan fullføres med kun tastatur", async () => {
     const { user, motta } = renderSkjema()
 

@@ -63,7 +63,11 @@ export function AvsluttOppfolgingPage() {
   }
 
   return (
-    <main id="main" className="flex justify-center gap-8 p-4 md:pt-12 pb-16">
+    <main
+      id="maincontent"
+      tabIndex={-1}
+      className="focus:outline-none flex justify-center gap-8 p-4 md:pt-12 pb-16"
+    >
       <div className="hidden lg:block shrink-0 pt-14">
         <AvsluttOppfolgingPiktogram />
       </div>
@@ -112,7 +116,9 @@ export function AvsluttOppfolgingPage() {
               >
                 <option value="">Velg årsak</option>
                 {begrunnelser.map((key) => (
-                  <option key={key} value={key}>{begrunnelseEtiketter[key]}</option>
+                  <option key={key} value={key}>
+                    {begrunnelseEtiketter[key]}
+                  </option>
                 ))}
               </Select>
               <CheckboxGroup

@@ -147,7 +147,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container flex flex-col items-center mx-auto">
+    <main
+      id="maincontent"
+      tabIndex={-1}
+      className="focus:outline-none pt-16 p-4 container flex flex-col items-center mx-auto"
+    >
       <div className="max-w-paragraph-width w-full flex flex-col gap-8">
         <Heading level="1" size="large">
           {message}
