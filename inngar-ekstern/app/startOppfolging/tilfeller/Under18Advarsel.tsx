@@ -44,22 +44,19 @@ export const Under18Advarsel = () => {
           </InfoCard.Title>
         </InfoCard.Header>
         <InfoCard.Content>
-          <BodyShort>
+          <BodyShort spacing>
             Du er under 18 år og trenger samtykke fra foresatte for å kunne få
             arbeidsrettet oppfølging. Ta kontakt med oss hvis du trenger hjelp
             til dette.
           </BodyShort>
-          <br />
-          <BodyShort>
+          <BodyShort spacing>
             Du kan få tak i{" "}
             <Link href={samtykkeSkjemaUrl[env]}>samtykkeskjema her</Link> som
             dine foresatte må fylle ut og sende inn til Nav.
           </BodyShort>
-          <br />
-          <BodyShort>
+          <BodyShort spacing>
             Ønsker du at en veileder hos oss skal kontakte deg?
           </BodyShort>
-          <br />
           <div>
             <bliKontaktetFetcher.Form method="post">
               <input type="hidden" name="intent" value="bliKontaktet" />
@@ -79,26 +76,30 @@ export const Under18Advarsel = () => {
           </div>
         </InfoCard.Content>
       </InfoCard>
-      <div className="gap-2 flex flex-col">
-        <LinkCard>
-          <LinkCard.Title>
-            <LinkCard.Anchor href={urls.samtykkeSkjemaUrl[env]}>
-              Samtykke fra foresatte
-            </LinkCard.Anchor>
-          </LinkCard.Title>
-          <LinkCard.Description>
-            Les om hvorfor vi må ha samtykke og finn lenke til samtykkeskjema
-          </LinkCard.Description>
-        </LinkCard>
-        <LinkCard>
-          <LinkCard.Title>
-            <LinkCard.Anchor href={urls.kontaktOss[env]}>
-              Kontakt oss
-            </LinkCard.Anchor>
-          </LinkCard.Title>
-          <LinkCard.Description>Ta kontakt med Nav</LinkCard.Description>
-        </LinkCard>
-      </div>
+      <ul className="gap-2 flex flex-col">
+        <li>
+          <LinkCard>
+            <LinkCard.Title>
+              <LinkCard.Anchor href={urls.samtykkeSkjemaUrl[env]}>
+                Samtykke fra foresatte
+              </LinkCard.Anchor>
+            </LinkCard.Title>
+            <LinkCard.Description>
+              Les om hvorfor vi må ha samtykke og finn lenke til samtykkeskjema
+            </LinkCard.Description>
+          </LinkCard>
+        </li>
+        <li>
+          <LinkCard>
+            <LinkCard.Title>
+              <LinkCard.Anchor href={urls.kontaktOss[env]}>
+                Kontakt oss
+              </LinkCard.Anchor>
+            </LinkCard.Title>
+            <LinkCard.Description>Ta kontakt med Nav</LinkCard.Description>
+          </LinkCard>
+        </li>
+      </ul>
     </div>
   )
 }

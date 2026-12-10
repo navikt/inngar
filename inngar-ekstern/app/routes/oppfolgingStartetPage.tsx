@@ -10,7 +10,7 @@ const OppfolgingStartetPage = () => {
   return (
     <main className="flex gap-8 justify-center pt-4 md:pt-12 pb-4 p-4 pb-20">
       <KvitteringIkon />
-      <div className="max-w-paragraph-width flex-1 flex flex-col gap-4 min-h-96 min-h-0">
+      <div className="max-w-paragraph-width flex-1 flex flex-col gap-4 min-h-96">
         <Heading size={"large"}>
           Du har bedt om arbeidsrettet oppfølging
         </Heading>
