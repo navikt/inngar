@@ -2,6 +2,10 @@ import { BodyLong, BodyShort, Heading } from "@navikt/ds-react"
 import { InnholdForDegUnderOppfolging } from "~/startOppfolging/InnholdForDegUnderOppfolging"
 import KvitteringIkon from "../startOppfolging/kvittering-ikon.svg?react"
 
+export const meta = () => [
+  { title: "Du har bedt om arbeidsrettet oppfølging – Nav" },
+]
+
 const OppfolgingStartetPage = () => {
   return (
     <main className="flex gap-8 justify-center pt-4 md:pt-12 pb-4 p-4 pb-20">

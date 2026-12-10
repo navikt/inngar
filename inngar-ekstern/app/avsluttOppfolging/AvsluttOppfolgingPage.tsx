@@ -120,14 +120,14 @@ export function AvsluttOppfolgingPage() {
                 hideLegend
                 error={feil.bekreftet}
                 disabled={sender}
+                value={bekreftet ? ["bekreftet"] : []}
+                onChange={(verdier: string[]) => {
+                  setBekreftet(verdier.includes("bekreftet"))
+                }}
               >
                 <Checkbox
                   name="bekreftet"
                   value="bekreftet"
-                  checked={bekreftet}
-                  onChange={(event) => {
-                    setBekreftet(event.target.checked)
-                  }}
                   ref={bekreftelseRef}
                   disabled={sender}
                 >

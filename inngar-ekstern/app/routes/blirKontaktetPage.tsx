@@ -2,6 +2,10 @@ import { BodyLong, Heading } from "@navikt/ds-react"
 import KvitteringIkon from "../startOppfolging/kvittering-ikon.svg?react"
 import type { Route } from "./+types/blirKontaktetPage"
 
+export const meta: Route.MetaFunction = () => [
+  { title: "Vi tar kontakt med deg – Nav" },
+]
+
 export const loader = ({ request }: Route.LoaderArgs) => {
     const url = new URL(request.url)
     const frist = url.searchParams.get("frist") ?? ""
