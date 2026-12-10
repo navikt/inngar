@@ -188,4 +188,41 @@ describe("avslutt egen oppfølging", () => {
       "https://aktivitetsplan.ekstern.dev.nav.no/",
     )
   })
+
+  it("kan fullføres med kun tastatur", async () => {
+    const { user, motta } = renderSkjema()
+
+    await user.tab()
+    expect(screen.getByRole("link", { name: "Tilbake" })).toHaveFocus()
+
+    await user.tab()
+    const accordion = screen.getByRole("button", {
+      name: "Hva skjer med dine personopplysninger?",
+    })
+    expect(accordion).toHaveFocus()
+    await user.keyboard("{Enter}")
+    expect(accordion).toHaveAttribute("aria-expanded", "true")
+
+    await user.tab()
+    const select = screen.getByRole("combobox", { name: arsakLabel })
+    expect(select).toHaveFocus()
+    await user.selectOptions(select, "Studier")
+
+    await user.tab()
+    const checkbox = screen.getByRole("checkbox")
+    expect(checkbox).toHaveFocus()
+    await user.keyboard(" ")
+    expect(checkbox).toBeChecked()
+
+    await user.tab()
+    expect(screen.getByRole("button", { name: overskrift })).toHaveFocus()
+    await user.keyboard("{Enter}")
+
+    expect(await screen.findByText(suksess)).toBeInTheDocument()
+    const body = await motta.mock.results[0].value
+    expect(Object.fromEntries(body)).toEqual({
+      bekreftet: "bekreftet",
+      begrunnelse: "STUDIER",
+    })
+  })
 })
