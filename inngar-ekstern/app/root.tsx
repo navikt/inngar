@@ -1,6 +1,7 @@
 import {
   isRouteErrorResponse,
   Links,
+  Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
@@ -11,10 +12,11 @@ import "./app.css"
 import { MockSettingsFormEkstern } from "~/mock/MockSettingsFormEkstern"
 import { mockSettings } from "~/mock/mockSettings"
 import { fetchDecoratorHtml } from "@navikt/nav-dekoratoren-moduler/ssr"
-import { LocalAlert } from "@navikt/ds-react"
+import { Heading, LocalAlert } from "@navikt/ds-react"
 import { loadUmami, loggBesok } from "common"
 import { useEffect } from "react"
 import { getEnv } from "~/util/envUtil"
+import { useFokusHovedinnholdVedNavigasjon } from "~/util/useFokusHovedinnholdVedNavigasjon"
 
 function parseDecoratorLinks(html: string) {
   const links: Record<string, string>[] = []
@@ -50,6 +52,15 @@ export const loader = async () => {
   return { decorator, ...other }
 }
 
+export const meta: Route.MetaFunction = ({ error }) => {
+  if (!error) return []
+  const tittel =
+    isRouteErrorResponse(error) && error.status === 404
+      ? "Fant ikke siden"
+      : "Noe gikk galt"
+  return [{ title: `${tittel} – Nav` }]
+}
+
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -70,6 +81,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     ? parseDecoratorLinks(decorator.DECORATOR_HEAD_ASSETS)
     : []
 
+  useFokusHovedinnholdVedNavigasjon()
+
   useEffect(() => {
     loadUmami(getEnv())
       .then(() => {
@@ -85,6 +98,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Meta />
         {headLinks.map((attrs, i) => (
           <link key={i} {...attrs} />
         ))}
@@ -132,29 +146,34 @@ export default function App({ loaderData }: Route.ComponentProps) {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  let message = "Oops!"
-  let details = "An unexpected error occurred."
+  let message = "Noe gikk galt"
+  let details = "Vi klarte ikke å vise siden. Prøv igjen senere."
   let stack: string | undefined
 
-  if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error"
-    details =
-      error.status === 404
-        ? "The requested page could not be found."
-        : error.statusText || details
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    message = "Fant ikke siden"
+    details = "Siden du leter etter finnes ikke."
   } else if (import.meta.env.DEV && error && error instanceof Error) {
     details = error.message
     stack = error.stack
   }
 
   return (
-    <main className="pt-16 p-4 container flex flex-col items-center mx-auto">
-      <LocalAlert status="error" className="max-w-paragraph-width">
-        <LocalAlert.Header>
-          <LocalAlert.Title>{message}</LocalAlert.Title>
-        </LocalAlert.Header>
-        <LocalAlert.Content>{details}</LocalAlert.Content>
-      </LocalAlert>
+    <main
+      id="maincontent"
+      tabIndex={-1}
+      className="focus:outline-none pt-16 p-4 container flex flex-col items-center mx-auto"
+    >
+      <div className="max-w-paragraph-width w-full flex flex-col gap-8">
+        <Heading level="1" size="large">
+          {message}
+        </Heading>
+        <LocalAlert status="error">
+          <LocalAlert.Header>
+            <LocalAlert.Title>{details}</LocalAlert.Title>
+          </LocalAlert.Header>
+        </LocalAlert>
+      </div>
 
       {stack && (
         <pre className="w-full p-4 overflow-x-auto">

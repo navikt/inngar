@@ -121,7 +121,7 @@ describe("avslutt egen oppfølging", () => {
       expect(screen.queryByRole("combobox")).not.toBeInTheDocument()
       expect(screen.queryByText("Hei!")).not.toBeInTheDocument()
       expect(
-        screen.queryByRole("link", { name: "Tilbake" }),
+        screen.queryByRole("link", { name: "Tilbake til aktivitetsplanen" }),
       ).not.toBeInTheDocument()
       expect(container.querySelector("main > svg")).toBe(piktogram)
     },
@@ -156,7 +156,7 @@ describe("avslutt egen oppfølging", () => {
       await venter
       return { status: "vellykket" }
     })
-    await user.selectOptions(screen.getByRole("combobox"), "I Jobb")
+    await user.selectOptions(screen.getByRole("combobox"), "I jobb")
     await user.click(screen.getByRole("checkbox"))
     const knapp = screen.getByRole("button", { name: overskrift })
     await user.dblClick(knapp)
@@ -183,9 +183,62 @@ describe("avslutt egen oppfølging", () => {
 
   it("lenker tilbake til aktivitetsplanen, ikke Inngars forside", () => {
     renderSkjema()
-    expect(screen.getByRole("link", { name: "Tilbake" })).toHaveAttribute(
-      "href",
-      "https://aktivitetsplan.ekstern.dev.nav.no/",
-    )
+    expect(
+      screen.getByRole("link", { name: "Tilbake til aktivitetsplanen" }),
+    ).toHaveAttribute("href", "https://aktivitetsplan.ekstern.dev.nav.no/")
+  })
+
+  it("har beskrivende overskrifter", () => {
+    renderSkjema()
+    expect(
+      screen.getAllByRole("heading").map((h) => [h.tagName, h.textContent]),
+    ).toEqual([
+      ["H1", overskrift],
+      ["H2", "Før du avslutter oppfølgingen din"],
+    ])
+  })
+
+  it("har hovedinnhold som mål for dekoratørens hopp-lenke", () => {
+    renderSkjema()
+    expect(screen.getByRole("main")).toHaveAttribute("id", "maincontent")
+  })
+
+  it("kan fullføres med kun tastatur", async () => {
+    const { user, motta } = renderSkjema()
+
+    await user.tab()
+    expect(
+      screen.getByRole("link", { name: "Tilbake til aktivitetsplanen" }),
+    ).toHaveFocus()
+
+    await user.tab()
+    const accordion = screen.getByRole("button", {
+      name: "Hva skjer med dine personopplysninger?",
+    })
+    expect(accordion).toHaveFocus()
+    await user.keyboard("{Enter}")
+    expect(accordion).toHaveAttribute("aria-expanded", "true")
+
+    await user.tab()
+    const select = screen.getByRole("combobox", { name: arsakLabel })
+    expect(select).toHaveFocus()
+    await user.selectOptions(select, "Studier")
+
+    await user.tab()
+    const checkbox = screen.getByRole("checkbox")
+    expect(checkbox).toHaveFocus()
+    await user.keyboard(" ")
+    expect(checkbox).toBeChecked()
+
+    await user.tab()
+    expect(screen.getByRole("button", { name: overskrift })).toHaveFocus()
+    await user.keyboard("{Enter}")
+
+    expect(await screen.findByText(suksess)).toBeInTheDocument()
+    const body = await motta.mock.results[0].value
+    expect(Object.fromEntries(body)).toEqual({
+      bekreftet: "bekreftet",
+      begrunnelse: "STUDIER",
+    })
   })
 })

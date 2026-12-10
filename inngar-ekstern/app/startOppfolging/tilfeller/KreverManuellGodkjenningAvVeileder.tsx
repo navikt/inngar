@@ -56,8 +56,7 @@ export const KreverManuellGodkjenningAvVeileder = ({
           <InfoCard.Title>{infokortTittel}</InfoCard.Title>
         </InfoCard.Header>
         <InfoCard.Content>
-          <BodyShort>{beskrivelse}</BodyShort>
-          <br />
+          <BodyShort spacing>{beskrivelse}</BodyShort>
           <BodyShort>
             Ta kontakt med Nav for å bli registrert for oppfølging
           </BodyShort>

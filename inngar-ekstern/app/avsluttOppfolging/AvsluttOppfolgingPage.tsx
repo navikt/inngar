@@ -63,14 +63,18 @@ export function AvsluttOppfolgingPage() {
   }
 
   return (
-    <main id="main" className="flex justify-center gap-8 p-4 md:pt-12 pb-16">
+    <main
+      id="maincontent"
+      tabIndex={-1}
+      className="focus:outline-none flex justify-center gap-8 p-4 md:pt-12 pb-16"
+    >
       <div className="hidden lg:block shrink-0 pt-14">
         <AvsluttOppfolgingPiktogram />
       </div>
       <div className="max-w-paragraph-width flex-1 flex flex-col gap-8 min-w-0">
         {!vellykket && (
           <Link href={urls.aktivitetsplan[lenkeMiljo]} className="self-start">
-            Tilbake
+            Tilbake til aktivitetsplanen
           </Link>
         )}
         <Heading level="1" size="xlarge">
@@ -112,7 +116,9 @@ export function AvsluttOppfolgingPage() {
               >
                 <option value="">Velg årsak</option>
                 {begrunnelser.map((key) => (
-                  <option key={key} value={key}>{begrunnelseEtiketter[key]}</option>
+                  <option key={key} value={key}>
+                    {begrunnelseEtiketter[key]}
+                  </option>
                 ))}
               </Select>
               <CheckboxGroup
@@ -120,14 +126,14 @@ export function AvsluttOppfolgingPage() {
                 hideLegend
                 error={feil.bekreftet}
                 disabled={sender}
+                value={bekreftet ? ["bekreftet"] : []}
+                onChange={(verdier: string[]) => {
+                  setBekreftet(verdier.includes("bekreftet"))
+                }}
               >
                 <Checkbox
                   name="bekreftet"
                   value="bekreftet"
-                  checked={bekreftet}
-                  onChange={(event) => {
-                    setBekreftet(event.target.checked)
-                  }}
                   ref={bekreftelseRef}
                   disabled={sender}
                 >

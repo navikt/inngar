@@ -1,6 +1,6 @@
 
 export const begrunnelseEtiketter = {
-  IJOBB: "I Jobb",
+  IJOBB: "I jobb",
   ALDERSPENSJON: "Alderspensjon",
   UFØRERTRYGD: "Uførertrygd",
   FORELDREPERMISJON: "Foreldrepermisjon",

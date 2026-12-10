@@ -1,6 +1,7 @@
 import {
   Accordion,
   BodyLong,
+  BodyShort,
   GuidePanel,
   Heading,
   List,
@@ -11,9 +12,9 @@ export function AvsluttOppfolgingInnhold() {
     <>
       <GuidePanel poster>
         <div className="flex flex-col gap-3">
-          <Heading level="2" size="medium" spacing>
+          <BodyShort size="large" weight="semibold">
             Hei!
-          </Heading>
+          </BodyShort>
           <BodyLong>
             Du får arbeidsrettet oppfølging fra Nav. Med arbeidsrettet
             oppfølging kan du blant annet få:

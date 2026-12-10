@@ -3,17 +3,34 @@ import {
   bliKontaktet,
   getKanStarteOppfolgingEkstern,
   startOppfolging,
+  type KanStarteOppfolgingEkstern,
 } from "~/api/veilarboppfolging"
 import { apps } from "common"
 import { getOboToken } from "common/server"
 import { KanStarteOppfolgingPage } from "~/startOppfolging/KanStarteOppfolgingPage"
 import { redirect } from "react-router"
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ]
+const sidetitler: Record<KanStarteOppfolgingEkstern, string> = {
+  JA: "Be om arbeidsrettet oppfølging",
+  JA_MED_MANUELL_GODKJENNING_PGA_UNDER_18:
+    "Du må ha samtykke for å kunne motta arbeidsrettet oppfølging",
+  JA_MED_MANUELL_GODKJENNING_PGA_IKKE_BOSATT:
+    "Mangler informasjon om lovlig opphold",
+  JA_MED_MANUELL_GODKJENNING_PGA_DNUMMER_IKKE_EOS:
+    "Mangler informasjon om lovlig opphold",
+  ALLEREDE_UNDER_OPPFOLGING: "Du mottar allerede arbeidsrettet oppfølging",
+  DOD: "Feil i folkeregisterstatus",
+  IKKE_LOVLIG_OPPHOLD: "Du har ikke lovlig opphold",
+  UKJENT_STATUS_FOLKEREGISTERET: "Ukjent status i Folkeregisteret",
+  INGEN_STATUS_FOLKEREGISTERET: "Mangler informasjon i Folkeregisteret",
+}
+
+export function meta({ loaderData }: Route.MetaArgs) {
+  const tittel =
+    loaderData && "data" in loaderData
+      ? sidetitler[loaderData.data.oppfolging.kanStarteOppfolgingEkstern]
+      : "Noe gikk galt"
+  return [{ title: `${tittel} – Nav` }]
 }
 
 export const loader = async (args: Route.LoaderArgs) => {
