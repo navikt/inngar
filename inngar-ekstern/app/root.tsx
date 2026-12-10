@@ -16,6 +16,7 @@ import { Heading, LocalAlert } from "@navikt/ds-react"
 import { loadUmami, loggBesok } from "common"
 import { useEffect } from "react"
 import { getEnv } from "~/util/envUtil"
+import { useFokusHovedinnholdVedNavigasjon } from "~/util/useFokusHovedinnholdVedNavigasjon"
 
 function parseDecoratorLinks(html: string) {
   const links: Record<string, string>[] = []
